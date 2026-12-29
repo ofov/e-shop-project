@@ -1,13 +1,32 @@
-<%- include('../partials/head') %>
-<body>
-    <h1>Create a new account!</h1>
-    <form action="/auth/signup" method="POST">
-        Username: <input type="text" name="username">
-        <br>
-        Password: <input type="password" name="password">
-        <br>
-        Confirm Password: <input type="password" name="confirmPassword">
-        <button type="submit">Sign Up</button>
-    </form>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+  </head>
+  <body>
+   <%- include('../partials/head') %>
+
+<h1>Sign Up</h1>
+
+<form class="sign-form" method="POST" action="/auth/sign-up">
+    Username
+    <input type="text" name="username" required />
+Password
+    <input type="password" name="password" required />
+
+    Confirm Password
+    <input type="password" name="confirmPassword" required />
+Phone
+    <input type="text" name="phone" />
+Address
+    <input type="text" name="address" />
+
+  <button type="submit" class="btn btn-primary">Sign Up</button>
+</form>
+
+<p>Already have an account? <a href="/auth/sign-in">Sign in</a></p>
+
+  </body>
+  </html>
