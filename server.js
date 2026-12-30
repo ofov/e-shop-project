@@ -50,7 +50,9 @@ app.post('/auth/sign-in', authCtrl.signIn)
 app.delete('/auth/signout', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 app.get('/products', productCtrl.index)
-
+app.get('/products/:products', productCtrl.show)
+app.get('/products/new', productCtrl.showNewForm)
+app.post('/products', isSignedIn, productCtrl.create)
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000

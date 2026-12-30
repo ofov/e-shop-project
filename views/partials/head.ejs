@@ -11,7 +11,15 @@
 
         <nav class="nav-links">
             <a href="/products">Browse</a>
-  <a href="/auth/sign-up">Sign-up</a>
-    <a href="/auth/sign-in">Sign-in</a>
+   <% if (user) { %>
+                <a href="/products/new">Add Product</a>
+
+                <form action="/auth/signout?_method=DELETE" method="POST" class="inline-form">
+                    <button type="submit" class="nav-btn">Sign out</button>
+                </form>
+            <% } else { %>
+                <a href="/auth/sign-up">Sign-up</a>
+                <a href="/auth/sign-in">Sign-in</a>
+            <% } %>
   </body>
   
